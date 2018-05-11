@@ -1,8 +1,14 @@
 # Static Data Export
 
-- [Introduction](intro.md)
-- [Conversions](conversions.md)
-- [Tips](tips.md)
+## Introduction
+The [Static Data Export (SDE)](https://developers.eveonline.com/resource/resources) is a CCP provided periodic snapshot of static data used in EVE Online. 
+The SDE provides data in three formats:
+
+1. [YAML](https://en.wikipedia.org/wiki/YAML) is the preferred format for new data added to the SDE.
+2. [SQLite](https://www.sqlite.org/) is the packaging format for certain universe data.
+3. [Microsoft SQLServer (MSSQL)](https://en.wikipedia.org/wiki/Microsoft_SQL_Server) dump format is the format for everything else.
+
+Documentation for the export is provided in the [YAML Files](yaml/index.md), [SQLite Tables](sqlite/index.md) and [MSSQL Tables](mssql/index.md) sections, respectively.
 
 ## Included Files
 
