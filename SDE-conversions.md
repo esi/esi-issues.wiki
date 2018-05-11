@@ -44,10 +44,4 @@ Steve provides conversions of the SDE for download, in the following formats:
 .bz2 files can be unzipped with 7zip, on Windows.
 Historical copies are kept available. When data is migrated into alternate formats, it's generally copied back into the old table format, but not always. The industry data, for example, is in a number of new industryActivity tables. While allowing for greater flexibility, this can break some older tools.
 
-Conversion is performed by:
-
-* [https://github.com/fuzzysteve/SDE-loaders](https://github.com/fuzzysteve/SDE-loaders) to pull everything into SQL Server
-* MySQL Migration Wizard in the Mysql Workbench to convert to MySQL
-* pgloader to pull the mysql data into postgres
-* mysql2sqlite.sh to pull the mysql data into sqlite
-* DBIx::Dump to export the individual files.
+Conversion is performed with [https://github.com/fuzzysteve/yamlloader](https://github.com/fuzzysteve/yamlloader) which can target any database which SQLAlchemy can work with. 
