@@ -27,9 +27,11 @@ The base URL for the image server is https://imageserver.eveonline.com
 ## Character Images
 * URL Pattern: `/Character/{characterID}_{width}.jpg`
 * Available Sizes: 32, 64, 128, 256, 512, 1024
+* Note: the 1024 size images may not be available for all characters
 * Samples:
     * [Large Collidable Object](https://imageserver.eveonline.com/Character/91072482_1024.jpg)
     * [Ice Driller](https://imageserver.eveonline.com/Character/1611454010_512.jpg)
+
 
 ## Faction Images
 * URL Pattern: `/Alliance/{factionID}_{width}.png`
