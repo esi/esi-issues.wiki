@@ -62,5 +62,5 @@ services, consistent amounts of slow traffic are preferred to spiky, high throug
 The following is a list of important online resources for ESI development.
 
 * Watch the [third party developer blog](https://developers.eveonline.com/blog) for updates about ESI.
-* Make bug or feature requests at our [esi-issues](https://github.com/ccpgames/esi-issues) Github page.
+* Make bug or feature requests at our [esi-issues](https://github.com/esi/esi-issues) Github page.
 * For real time discussion about ESI join us on our #esi channel in Slack by following [these instructions](https://www.fuzzwork.co.uk/tweetfleet-slack-invites/).
