@@ -77,20 +77,23 @@ Let's start back at our `decreaseTargetSpeed` effect, which has a `preExpression
 
 We start by loading both arguments and look at the data we obtain:
 
-![](../_static/gpbmQZj.png)
+![image](https://user-images.githubusercontent.com/3904767/40510939-352d5e52-5f6c-11e8-8ca8-de248974b2df.png)
 
 We can see that `root.arg2.operandID = 22`, which designates that this expression is defining an attribute. You can see the attribute ID is `20` and the name is `speedFactor`. Again, `arg2` of an actionable root tree **always** defines the source attribute, so already we have 1 piece of critical information.
 
 `arg1` is left to define everything else. `root.arg1.operandID = 31` designates this expression as one that joins the operator and target definitions. Being a joiner expression, we can safely load more expressions into `arg1` and `arg2`, using their values as the `expressionID`. Loading that data up shows:
 
-![](../_static/zIh0IAN.png)
+
+![image](https://user-images.githubusercontent.com/3904767/40510952-3dccbbe8-5f6c-11e8-8645-51d2678aa137.png)
+
+
 
 In the above image, I collapsed `root.arg2` and have expanded both arguments in `root.arg1`. Be very careful - it's easy to get lost in the tree. Looking at `root.arg1.arg1.operandID = 21`, which defines the operator of the effect in the `expressionValue` field; `PostPercent` in this case. So now we have both the source attribute and the operator of the effect.
 
 `root.arg1.arg2.operandID = 12`, which defines the expression as joining the target and the target item - our last two data points needed for this effect. Again, load the next two expressions using the values in the arguments as the `expressionID`
 
 
-![](../_static/D6348kV.png)
+![image](https://user-images.githubusercontent.com/3904767/40510964-46f17ace-5f6c-11e8-878b-bdf7d7be3fff.png)
 
 Again, I've collapsed the arguments that have already been used, and expanded the two new ones. Immediately you can see that the tree ends here, as there are no more arguments.
 
@@ -110,18 +113,21 @@ And that's it! We have traversed the `preExpression` tree and compiled a list of
 This example will utilize the `shieldBoostAmplifier` effect to demonstrate filters and hopefully clarify what we mean by "actionable" expression, as the previous example was a little vague.
 
 
-![](../_static/lGBCZ8v.png)
+![image](https://user-images.githubusercontent.com/3904767/40510974-5087c494-5f6c-11e8-8378-0955bdcc63ab.png)
+
 
 From here we can see that `root.operandID = 17`, which is defined as a splice. A splice basically chains multiple modifiers together; a way to express different modifiers with one effect. Consider a scenario when you want to attach more than one modifier to an effect. The Damage Control module comes to mind. It has 11 splice expressions, which total 12 modifiers (one modifier for each resist for each tank type). This is also not an "actionable" expression, as we are not yet collecting the data needed to create the modifier. As such, `arg2` does not point to source attribute, but rather to an entirely new expression tree. The same goes for `arg1`. While the use of the arguments is up to the operand being used, in this specific situation, both `arg1` and `arg2` should be treated as root expressions and evaluated as such. If we expand `arg1` we see that the `root.arg1.operandIS = 9`, which is defined as applying some attribute to an item by using a skill filter.
 
 
-![](../_static/Ewnklcx.png)
+
+![image](https://user-images.githubusercontent.com/3904767/40510985-576c2bec-5f6c-11e8-8f0c-49ebbf5418a6.png)
 
 From here we take the same process as with the previous example. As such, I will only summarize: `root.arg1.arg2` will define the source attribute. `root.arg1.arg1` expands to define the operation (`root.arg1.arg1.arg1`) and target (`root.arg1.arg1.arg2`)
 
 In the target expression, `root.arg1.arg1.arg2.arg2` defines the target attribute, and `root.arg1.arg1.arg2.arg1` defines the target itself. Here's where we get some new information.
 
-![](../_static/N34Ol0r.png)
+![image](https://user-images.githubusercontent.com/3904767/40510992-5dc7cc3a-5f6c-11e8-8197-538c0ce8d22e.png)
+
 
 You can see that we have a new operand: `root.arg1.arg1.arg2.arg1.operandID = 49` defines this expression as joining a target (`arg1`) and skill requirement definitions (`arg2`). These two definitions tell us to look at the modules of our own ship (target: `CurrentShip`) and apply the effect to modules requiring the skill `Capital Shield Operation`.
 
